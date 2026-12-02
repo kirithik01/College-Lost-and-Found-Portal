@@ -1,0 +1,4 @@
+rollNumber,name,department,password
+22IT101,Arun Kumar,IT,pass123
+22IT102,Priya Dharshini,IT,pass123
+22CS201,Karthik Raja,CSE,pass123

@@ -1,0 +1,2 @@
+claimId,itemId,studentRollNumber,proofDescription,requestDate,status
+CLM-1001,FND-1001,22IT102,It has a torn corner on the inner pocket and a Madurai bus pass inside.,2026-12-01,PENDING
