@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COLLEGE LOST AND FOUND PORTAL - Administrator Portal</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <div>
+                <div class="brand-title">COLLEGE LOST AND FOUND PORTAL</div>
+                <div class="brand-subtitle">Thiagarajar College of Engineering, Madurai</div>
+            </div>
+            <div class="user-pill">
+                <span id="userInfo">Administrator</span>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-bar">
+        <div class="nav-inner">
+            <button type="button" class="nav-btn active" data-section="adminDashboardSection">Dashboard</button>
+            <button type="button" class="nav-btn" data-section="verificationClaimsSection">Verification &amp; Claims</button>
+            <button type="button" class="nav-btn" data-section="allItemsSection">All Items</button>
+            <button type="button" id="logoutBtn" class="nav-btn logout-btn">Logout</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div id="alertBanner" class="alert-banner" role="alert">
+            <span id="alertMessage"></span>
+            <button type="button" id="alertCloseBtn" class="alert-close" aria-label="Close">&times;</button>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <section id="adminDashboardSection" class="section-panel active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Lost Reports</div>
+                    <div class="stat-value" id="statLostReports">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Found Reports</div>
+                    <div class="stat-value" id="statFoundReports">0</div>
+                </div>
+                <div class="stat-card accent">
+                    <div class="stat-label">Awaiting Verification</div>
+                    <div class="stat-value" id="statAwaitingVerify">0</div>
+                </div>
+                <div class="stat-card accent">
+                    <div class="stat-label">Pending Claims</div>
+                    <div class="stat-value" id="statPendingClaims">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Items Returned</div>
+                    <div class="stat-value" id="statItemsReturned">0</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">Latest Reports</h2>
+                <p class="card-desc">Most recent lost and found items submitted across the campus.</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item ID</th>
+                                <th>Type</th>
+                                <th>Item Name</th>
+                                <th>Category</th>
+                                <th>Location</th>
+                                <th>Date</th>
+                                <th>Reported By</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminLatestBody">
+                            <tr><td colspan="9" class="empty-cell">Loading reports...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Verification & Claims -->
+        <section id="verificationClaimsSection" class="section-panel">
+            <div class="card">
+                <h2 class="card-title">Found Items Awaiting Verification</h2>
+                <p class="card-desc">Verify newly submitted found items so students can view and claim them.</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item ID</th>
+                                <th>Item Name</th>
+                                <th>Category</th>
+                                <th>Location</th>
+                                <th>Date</th>
+                                <th>Handed Over At</th>
+                                <th>Reported By</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pendingItemsBody">
+                            <tr><td colspan="8" class="empty-cell">Loading pending items...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">Claim Requests</h2>
+                <p class="card-desc">Review ownership proof submitted by students. Approving a claim marks the item as CLAIMED.</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Claim ID</th>
+                                <th>Item</th>
+                                <th>Student</th>
+                                <th>Request Date</th>
+                                <th>Proof of Ownership</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminClaimsBody">
+                            <tr><td colspan="7" class="empty-cell">Loading claim requests...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- All Items -->
+        <section id="allItemsSection" class="section-panel">
+            <div class="card">
+                <h2 class="card-title">All Items Registry</h2>
+                <p class="card-desc">Search and filter every lost and found record, including pending, rejected, and claimed items.</p>
+                <div class="filter-bar">
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label for="adminSearchKeyword">Item Name / Keyword</label>
+                        <input type="text" id="adminSearchKeyword" placeholder="Search all records...">
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label for="adminFilterCategory">Category</label>
+                        <select id="adminFilterCategory">
+                            <option value="ALL">All Categories</option>
+                            <option value="ID Card">ID Card</option>
+                            <option value="Wallet">Wallet</option>
+                            <option value="Book">Book</option>
+                            <option value="Water Bottle">Water Bottle</option>
+                            <option value="Keys">Keys</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label for="adminFilterLocation">Location</label>
+                        <select id="adminFilterLocation">
+                            <option value="ALL">All Locations</option>
+                            <option value="Library">Library</option>
+                            <option value="Main Block">Main Block</option>
+                            <option value="IT Department">IT Department</option>
+                            <option value="Canteen">Canteen</option>
+                            <option value="Hostel">Hostel</option>
+                            <option value="Playground">Playground</option>
+                            <option value="Parking Area">Parking Area</option>
+                            <option value="Auditorium">Auditorium</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label for="adminFilterDate">Date</label>
+                        <input type="date" id="adminFilterDate">
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label for="adminFilterType">Type</label>
+                        <select id="adminFilterType">
+                            <option value="ALL">All Types</option>
+                            <option value="LOST">Lost</option>
+                            <option value="FOUND">Found</option>
+                        </select>
+                    </div>
+                    <button type="button" id="adminClearFiltersBtn" class="btn btn-secondary">Clear</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item ID</th>
+                                <th>Type</th>
+                                <th>Item Name</th>
+                                <th>Category</th>
+                                <th>Location</th>
+                                <th>Date</th>
+                                <th>Reported By</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminAllItemsBody">
+                            <tr><td colspan="9" class="empty-cell">Loading all items...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Admin Item Details Modal -->
+    <div id="adminItemModal" class="modal-backdrop" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="adminModalTitle" class="card-title" style="margin:0;">Item Details</h3>
+                <button type="button" id="adminCloseModalBtn" class="alert-close" aria-label="Close">&times;</button>
+            </div>
+            <div id="adminModalDetails" class="detail-grid"></div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        COLLEGE LOST AND FOUND PORTAL &bull; 22IT321 Object Oriented Programming &bull; Thiagarajar College of Engineering, Madurai
+    </footer>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COLLEGE LOST AND FOUND PORTAL - Login</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <div>
+                <div class="brand-title">COLLEGE LOST AND FOUND PORTAL</div>
+                <div class="brand-subtitle">Thiagarajar College of Engineering, Madurai</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="auth-wrapper">
+            <div id="alertBanner" class="alert-banner" role="alert">
+                <span id="alertMessage"></span>
+                <button type="button" id="alertCloseBtn" class="alert-close" aria-label="Close">&times;</button>
+            </div>
+
+            <div class="card">
+                <h1 class="card-title">Portal Sign In</h1>
+                <p class="card-desc">Report lost belongings, upload found items, and track claims on campus.</p>
+
+                <div class="tab-row">
+                    <button type="button" class="tab-btn active" data-tab="studentLoginTab">Student Login</button>
+                    <button type="button" class="tab-btn" data-tab="registerTab">Register</button>
+                    <button type="button" class="tab-btn" data-tab="adminLoginTab">Admin Login</button>
+                </div>
+
+                <!-- Student Login -->
+                <form id="studentLoginTab" class="section-panel active">
+                    <div class="form-group">
+                        <label for="loginRoll">Roll Number</label>
+                        <input type="text" id="loginRoll" placeholder="e.g. 22IT101" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Login as Student</button>
+                </form>
+
+                <!-- Student Registration -->
+                <form id="registerTab" class="section-panel">
+                    <div class="form-group">
+                        <label for="regRoll">Roll Number</label>
+                        <input type="text" id="regRoll" placeholder="e.g. 22IT105" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regName">Full Name</label>
+                        <input type="text" id="regName" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regDept">Department</label>
+                        <select id="regDept" required>
+                            <option value="">-- Select Department --</option>
+                            <option value="IT">Information Technology (IT)</option>
+                            <option value="CSE">Computer Science (CSE)</option>
+                            <option value="ECE">Electronics &amp; Communication (ECE)</option>
+                            <option value="EEE">Electrical &amp; Electronics (EEE)</option>
+                            <option value="MECH">Mechanical Engineering (MECH)</option>
+                            <option value="CIVIL">Civil Engineering (CIVIL)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" placeholder="Minimum 4 characters" required>
+                    </div>
+                    <button type="submit" class="btn btn-accent btn-block">Create Student Account</button>
+                </form>
+
+                <!-- Admin Login -->
+                <form id="adminLoginTab" class="section-panel">
+                    <div class="form-group">
+                        <label for="adminPassword">Administrator Password</label>
+                        <input type="password" id="adminPassword" placeholder="Enter administrator password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Login as Administrator</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        COLLEGE LOST AND FOUND PORTAL &bull; 22IT321 Object Oriented Programming &bull; Thiagarajar College of Engineering, Madurai
+    </footer>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/auth.js"></script>
+</body>
+</html>
